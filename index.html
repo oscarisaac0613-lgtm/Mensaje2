@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mensaje especial</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #000;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+
+    #pantalla-inicial,
+    #sorpresa {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 24px;
+    }
+
+    #pantalla-inicial {
+      cursor: pointer;
+      background: #000;
+    }
+
+    #pantalla-inicial h1 {
+      font-size: 1.8rem;
+      line-height: 1.4;
+      max-width: 320px;
+      margin: 0;
+    }
+
+    #pantalla-inicial p {
+      margin-top: 16px;
+      color: #bbb;
+      font-size: 1rem;
+    }
+
+    #sorpresa {
+      display: none;
+      background: #000;
+    }
+
+    .contenedor-corazon {
+      position: relative;
+      width: 260px;
+      height: 240px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .corazon-grande {
+      position: absolute;
+      font-size: 180px;
+      line-height: 1;
+      animation: latido 1.2s infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 16px rgba(255, 60, 120, 0.45));
+    }
+
+    .cebolla {
+      position: absolute;
+      font-size: 52px;
+      z-index: 2;
+      user-select: none;
+      animation: flotar 2s ease-in-out infinite;
+    }
+
+    .mensaje-final {
+      margin-top: 24px;
+      font-size: 1.2rem;
+      color: #ffd7e2;
+    }
+
+    .mini-corazon {
+      position: absolute;
+      font-size: 22px;
+      pointer-events: none;
+      animation: salir 2.2s ease-out forwards;
+      user-select: none;
+    }
+
+    @keyframes latido {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.08); }
+      50% { transform: scale(0.98); }
+      75% { transform: scale(1.06); }
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    @keyframes salir {
+      0% {
+        transform: translate(0, 0) scale(0.6);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--x), var(--y)) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="pantalla-inicial">
+    <h1>Roldán te manda un mensaje, toca la pantalla</h1>
+    <p>🖤</p>
+  </div>
+
+  <div id="sorpresa">
+    <div class="contenedor-corazon" id="contenedorCorazon">
+      <div class="corazon-grande">❤️</div>
+      <div class="cebolla">🧅</div>
+    </div>
+    <div class="mensaje-final">Para ti ✨</div>
+  </div>
+
+  <script>
+    const pantallaInicial = document.getElementById("pantalla-inicial");
+    const sorpresa = document.getElementById("sorpresa");
+    const contenedor = document.getElementById("contenedorCorazon");
+
+    let intervaloCorazones;
+
+    function crearMiniCorazon() {
+      const mini = document.createElement("div");
+      mini.className = "mini-corazon";
+      mini.textContent = "❤️";
+
+      const angulo = Math.random() * Math.PI * 2;
+      const distancia = 80 + Math.random() * 120;
+      const x = Math.cos(angulo) * distancia + "px";
+      const y = Math.sin(angulo) * distancia + "px";
+
+      mini.style.setProperty("--x", x);
+      mini.style.setProperty("--y", y);
+      mini.style.left = "50%";
+      mini.style.top = "50%";
+      mini.style.transform = "translate(-50%, -50%)";
+      mini.style.fontSize = (16 + Math.random() * 20) + "px";
+
+      contenedor.appendChild(mini);
+
+      setTimeout(() => {
+        mini.remove();
+      }, 2200);
+    }
+
+    function iniciarSorpresa() {
+      pantallaInicial.style.display = "none";
+      sorpresa.style.display = "flex";
+
+      for (let i = 0; i < 18; i++) {
+        setTimeout(crearMiniCorazon, i * 80);
+      }
+
+      intervaloCorazones = setInterval(() => {
+        crearMiniCorazon();
+      }, 180);
+    }
+
+    pantallaInicial.addEventListener("click", iniciarSorpresa, { once: true });
+    pantallaInicial.addEventListener("touchstart", iniciarSorpresa, { once: true });
+  </script>
+</body>
+</html>
